@@ -1,0 +1,30 @@
+name: Build BearRune
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build jar
+        run: |
+          mvn -B package || mvn -B package -Dpaper.version=26.1.2.build.61-stable
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: BearRune
+          path: target/BearRune.jar
+          if-no-files-found: error
